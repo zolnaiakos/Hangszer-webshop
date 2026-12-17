@@ -1,8 +1,9 @@
 import {Router} from 'express'
+import pool from '../config/database.js'
 
 const router = Router()
 
-//TODO : A vásárlók kosarat használhatnak és rendelést adhatnak le, vendégként és regisztráltként is.
+//TODO : Kosárhoz kapcsolódó végpontok
 router.get('/', (req, res) => {
     
 })
