@@ -8,6 +8,18 @@ router.get('/', (req, res) => {
     
 })
 
+router.post('/items', (req, res) => {
+    
+})
+
+router.patch('/items/:itemId', (req, res) => {
+    
+})
+
+
+router.delete('/items/:itemId', (req, res) => {
+    
+})
 
 
 
