@@ -1,4 +1,5 @@
 import {Router} from 'express'
+import pool from '../config/database.js'
 
 const router = Router()
 
@@ -18,7 +19,9 @@ router.get('/', (req, res) => {
 router.get('/:id', (req, res) => {
     const productId = Number(req.params.id)
 
-   
+    if (isNaN(productId)) {
+        return res.status(400).json({ error: 'Érvénytelen termékazonosító' })
+    }
 })
 
 
