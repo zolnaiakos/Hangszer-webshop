@@ -1,28 +1,30 @@
 import logo from '../assets/logotemp.png'
+import { NavLink } from 'react-router-dom'
 
 export default function Fejlec(){
     return(
-        <nav className="navigation-menu">
-        <ul>
-            <li className="logo">
-                <img src={logo} alt="" width="300" height="55"/>
-            </li>
-            <div className="top-menu">
-                <li>
-                   <a href="">Főoldal</a>
-                </li>
-                <li>
-                    <a href="">Termékek</a>
-                </li>
-                <li>
-                    <a href="">Kapcsolat</a>
-                </li>
+        <nav className='navbar navbar-expand-lg bg-light'>
+            <div className='container-fluid'>
+                <div className='navbar-header'>
+                    <a className='navbar-brand' href=''>
+                        <img src={logo} alt='' width='300' height='45'/>
+                    </a>
+                </div>
+                <button className='navbar-toggler' type='button' data-bs-toggle='collapse' data-bs-target='#mainMenu' aria-expanded='false'>
+                    <span className='navbar-toggler-icon'></span>
+                </button>
+                <div className='collapse navbar-collapse' id='mainMenu'>
+                <ul className='navbar-nav ms-auto menu-items'>
+                    <li className='active nav-item'><NavLink to='/' className='nav-link'>Főoldal</NavLink></li>
+                    <li className='nav-item'><NavLink to='/' className='nav-link'>Termékek</NavLink></li>
+                    <li className='nav-item'><NavLink to='/' className='nav-link'>Kapcsolat</NavLink></li>
+                </ul>
+                <div className='d-flex gap-2 ms-auto button-section'>
+                    <button className='btn btn-outline-secondary btn-light'>Regisztráció</button>
+                    <button className='btn btn-dark navbar-btn'>Bejelentkezés</button>
+                </div>
+                </div>
             </div>
-            <div className="reg-and-log-button-section">
-                <button className="reg-button">Regisztráció</button>
-                <button className="log-button">Bejelentkezés</button>
-            </div>
-        </ul>
-    </nav>
+        </nav>
     )
 }
