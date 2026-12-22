@@ -1,7 +1,17 @@
 import {Router} from 'express'
+import bycrypt from 'bcrypt'
+import jwt from 'jsonwebtoken'
 import pool from '../config/database.js'
+import { auth } from '../middleware/auth.js'
+
 
 const router = Router()
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// kisbetű, nagybetű, szám, speciális karakter, legalább 8 karakter
+const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/
+
 
 //TODO:  A felhasználók regisztrálhatnak és bejelentkezhetnek
 router.get('/me', (req, res) => {
