@@ -20,8 +20,41 @@ router.get('/me', (req, res) => {
 
 
 
-router.post('/register', (req, res) => {
+router.post('/register', async (req, res) => {
     const {username, email, password} = req.body
+
+    if(!username || !email || !password){
+        return res.status(400).json({error: 'Hiányzó adatok'})
+    }
+
+    if(!EMAIL_REGEX.test(email)){
+        return res.status(400).json({
+            error: 'A jelszónak tartalmaznia kell kis- és nagybetűt, számot és speciális karaktert, és legalább 8 karakter hosszú legyen'
+        })
+    }
+
+    if(!PASSWORD_REGEX.test(password)){
+        return res.status(400).json({
+            error: 'A jelszónak tartalmaznia kell kis- és nagybetűt, számot és speciális karaktert, és legalább 8 karakter hosszú legyen'
+        })
+    }
+
+    try {
+        const hash = await bycrypt.hash(password, 10)
+
+        const [result] = await pool.query(
+            'INSERT INTO Users (Username, Email, PasswordHash) VALUES (?, ?, ?)',
+            [username, email, hash]
+        )
+
+        res.status(201).json({ message: 'Sikeres regisztráció', userId: result.insertId })
+    } catch (err) {
+        if (err.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({ error: 'Ez az e-mail cím vagy felhasználónév már foglalt' })
+        }
+        console.error(err)
+        res.status(500).json({ error: 'Szerverhiba' })
+    }
 })
 
 
