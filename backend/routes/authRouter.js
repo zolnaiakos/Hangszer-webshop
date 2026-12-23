@@ -59,8 +59,31 @@ router.post('/register', async (req, res) => {
 
 
 
-router.post('/login', (req, res) => {
-    const {email, password} = req.body
+router.post('/login', async (req, res) => {
+    try{
+        const {email, password} = req.body
+        if(!email || !password){
+            return res.status(400).json({error: 'Hiányzó'})
+        }
+
+        if(!user || !(await bycrypt.compare(password, user.passwordHash))){
+            return res.status(401).json({error: 'Hibás email cím vagy jelszó'})
+        }
+
+        const token = jwt.sign(
+            {id: user.UserId, role: user.role},
+            process.env.JWT_SECRET,
+            {expiresIn: '1d'}
+        )
+
+        res.json({
+            token,
+            user: { id: user.UserId, username: user.Username, email: user.Email, role: user.Role }
+        })
+    }   catch (err){
+        console.error(err)
+        res.status(500).json({error: 'Szerverhiba'})
+    }
 })
 
 export default router
