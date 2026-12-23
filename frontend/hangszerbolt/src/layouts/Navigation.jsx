@@ -1,7 +1,7 @@
 import logo from '../assets/logotemp.png'
 import { NavLink } from 'react-router-dom'
 
-export default function Fejlec(){
+export default function Homepage(){
     return(
         <nav className='navbar navbar-expand-lg bg-light'>
             <div className='container-fluid'>
@@ -16,12 +16,12 @@ export default function Fejlec(){
                 <div className='collapse navbar-collapse' id='mainMenu'>
                 <ul className='navbar-nav ms-auto menu-items'>
                     <li className='active nav-item'><NavLink to='/' className='nav-link'>Főoldal</NavLink></li>
-                    <li className='nav-item'><NavLink to='/' className='nav-link'>Termékek</NavLink></li>
-                    <li className='nav-item'><NavLink to='/' className='nav-link'>Kapcsolat</NavLink></li>
+                    <li className='nav-item'><NavLink to='/termekek' className='nav-link'>Termékek</NavLink></li>
+                    <li className='nav-item'><NavLink to='/kapcsolat' className='nav-link'>Kapcsolat</NavLink></li>
                 </ul>
                 <div className='d-flex gap-2 ms-auto button-section'>
-                    <button className='btn btn-outline-secondary btn-light'>Regisztráció</button>
-                    <button className='btn btn-dark navbar-btn'>Bejelentkezés</button>
+                    <button className='btn btn-outline-secondary btn-light'><NavLink to='/regisztracio' className='nav-link'>Regisztráció</NavLink></button>
+                    <button className='btn btn-dark navbar-btn'><NavLink to='/bejelentkezes' className='nav-link'>Bejelentkezés</NavLink></button>
                 </div>
                 </div>
             </div>

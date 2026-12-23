@@ -1,12 +1,12 @@
-import Fejlec from './layouts/Fejlec'
-import Banner from './layouts/Banner'
+import Navigation from './layouts/Navigation'
+import Content from './layouts/Content'
 import './App.css'
 
 function App() {
   return (
     <>
-      <Fejlec />
-      <Banner />
+      <Navigation />
+      <Content />
     </>
   )
 }
