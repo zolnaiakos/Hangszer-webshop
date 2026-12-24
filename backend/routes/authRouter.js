@@ -14,8 +14,20 @@ const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/
 
 
 //TODO:  A felhasználók regisztrálhatnak és bejelentkezhetnek
-router.get('/me', (req, res) => {
+router.get('/me', async (req, res) => {
     const userId = req.query.userId
+
+    try{
+        const [rows] = await pool.query(
+            'SELECT UserId, Username, Email, Role FROM Users WHERE UserId = ?',
+            [req.user.id]
+        )
+        if (rows.length === 0) return res.status(404).json({erorr: 'A felhasználó nem található'})
+        res.json(rows[0])   
+    }   catch (err){
+        console.error(err)
+        res.status(500).json({error: 'Szerverhiba'})
+    }
 })
 
 
