@@ -40,6 +40,14 @@ h1{
   color: white;
 }
 
+.registration-form{
+  text-align: center;
+}
+
+.form-button{
+  margin-top: 20px;
+}
+
 @media (max-width: 991px) {
 
   .menu-items {
