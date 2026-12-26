@@ -15,18 +15,18 @@ const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/
 
 //TODO:  A felhasználók regisztrálhatnak és bejelentkezhetnek
 router.get('/me', async (req, res) => {
-    const userId = req.query.userId
-
-    try{
+    try {
         const [rows] = await pool.query(
             'SELECT UserId, Username, Email, Role FROM Users WHERE UserId = ?',
             [req.user.id]
         )
-        if (rows.length === 0) return res.status(404).json({erorr: 'A felhasználó nem található'})
-        res.json(rows[0])   
-    }   catch (err){
+        if (rows.length === 0) {
+            return res.status(404).json({ error: 'A felhasználó nem található' })
+        }
+        res.json(rows[0])
+    } catch (err) {
         console.error(err)
-        res.status(500).json({error: 'Szerverhiba'})
+        res.status(500).json({ error: 'Szerverhiba' })
     }
 })
 
@@ -72,29 +72,35 @@ router.post('/register', async (req, res) => {
 
 
 router.post('/login', async (req, res) => {
-    try{
-        const {email, password} = req.body
-        if(!email || !password){
-            return res.status(400).json({error: 'Hiányzó'})
+    try {
+        const { email, password } = req.body
+        if (!email || !password) {
+            return res.status(400).json({ error: 'Hiányzó adatok' })
         }
 
-        if(!user || !(await bycrypt.compare(password, user.passwordHash))){
-            return res.status(401).json({error: 'Hibás email cím vagy jelszó'})
+        const [rows] = await pool.query(
+            'SELECT UserId, Username, Email, PasswordHash, Role FROM Users WHERE Email = ?',
+            [email]
+        )
+        const user = rows[0]
+
+        if (!user || !(await bcrypt.compare(password, user.PasswordHash))) {
+            return res.status(401).json({ error: 'Hibás e-mail cím vagy jelszó' })
         }
 
         const token = jwt.sign(
-            {id: user.UserId, role: user.role},
+            { id: user.UserId, role: user.Role },
             process.env.JWT_SECRET,
-            {expiresIn: '1d'}
+            { expiresIn: '1d' }
         )
 
         res.json({
             token,
             user: { id: user.UserId, username: user.Username, email: user.Email, role: user.Role }
         })
-    }   catch (err){
+    } catch (err) {
         console.error(err)
-        res.status(500).json({error: 'Szerverhiba'})
+        res.status(500).json({ error: 'Szerverhiba' })
     }
 })
 
