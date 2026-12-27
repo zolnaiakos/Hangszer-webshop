@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { NavLink } from "react-router-dom"
 
 const BASE_URL = 'http://localhost:3000/register'
 
@@ -35,7 +36,7 @@ export default function Registration(){
     }
     
     return (
-        <div className="registration-form">
+        <div className="reg-and-log-forms">
             <h1>Regisztráció</h1>
             <p>Új felhasználó regisztrálása</p>
 
@@ -58,6 +59,7 @@ export default function Registration(){
                         <input type="password" name="password" value={formData.password} onChange={handleChange}/>
                     </div>
                 </div>
+                <p className="link-to-page"><NavLink to="/bejelentkezes" className="link-info">Már van fiókom</NavLink></p>
                 <div className="button-row form-button">
                     <button className="btn btn-success" type="submit" onClick={handleSubmit}>Regisztrálok</button>
                 </div>

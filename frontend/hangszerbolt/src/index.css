@@ -40,12 +40,17 @@ h1{
   color: white;
 }
 
-.registration-form{
+.reg-and-log-forms{
   text-align: center;
+  margin-top: 15px;
 }
 
 .form-button{
-  margin-top: 20px;
+  margin: 20px;
+}
+
+.link-to-page{
+  margin: 10px;
 }
 
 @media (max-width: 991px) {
