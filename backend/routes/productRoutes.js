@@ -40,12 +40,23 @@ router.get('/', async(req, res) => {
 
 
 //TODO: Termékoldal: ár, leírás, kép, készlet, változatok, csomagok
-router.get('/:id', (req, res) => {
+router.get('/:id', async(req, res) => {
     const productId = Number(req.params.id)
 
     if (isNaN(productId)) {
         return res.status(400).json({ error: 'Érvénytelen termékazonosító' })
     }
+
+      const [products] = await pool.query(`
+            SELECT p.ProductId, p.ProductName, p.Description, p.ImageURL,
+                   p.CategoryId, c.CategoryName
+            FROM Products p
+            JOIN Categories c ON c.CategoryId = p.CategoryId
+            WHERE p.ProductId = ? AND p.IsActive = true`, [productId])
+
+        if (products.length === 0) {
+            return res.status(404).json({ error: 'A termék nem található' })
+        }
 })
 
 
