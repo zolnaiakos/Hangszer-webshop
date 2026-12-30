@@ -4,11 +4,15 @@ import pool from '../config/database.js'
 const router = Router()
 
 //TODO : ide jönnek a termékekkel kapcsolatos végpontok
-router.get('/', (req, res) => {
+router.get('/', async(req, res) => {
 
-    const category = req.query.category
+    try {
+        const { category } = req.query
 
-     if (category) {
+        const where = ['p.IsActive = true']
+        const params = []
+
+        if (category) {
             if (isNaN(Number(category))) {
                 return res.status(400).json({ error: 'Hibás kategória' })
             }
@@ -16,9 +20,22 @@ router.get('/', (req, res) => {
             params.push(Number(category))
         }
 
-    res.json({
-        message: "Hangszerbolt első végpont teszt"
-    })
+        const [rows] = await pool.query(`
+            SELECT p.ProductId, p.ProductName, p.ImageURL, p.CategoryId,
+                   MIN(v.Price) AS MinPrice,
+                   COALESCE(SUM(s.Quantity), 0) AS TotalStock
+            FROM Products p
+            LEFT JOIN ProductVariants v ON v.ProductId = p.ProductId
+            LEFT JOIN Stock s ON s.VariantId = v.VariantId
+            WHERE ${where.join(' AND ')}
+            GROUP BY p.ProductId
+            ORDER BY p.ProductId DESC`, params)
+
+        res.json(rows)
+    } catch (err) {
+        console.error(err)
+        res.status(500).json({ error: 'Szerverhiba' })
+    }
 })
 
 
